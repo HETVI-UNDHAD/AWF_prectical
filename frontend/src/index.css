@@ -1,0 +1,432 @@
+/* Theme variables matching the SwiftParcel palette */
+:root {
+  --navy: #14213d;
+  --orange: #ff8a00;
+  --amber: #ffb547;
+  --bg: #f6f4ef;
+  --border: #e2ddd2;
+  --muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: var(--bg);
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+/* Navigation Bar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background-color: var(--navy);
+  color: #ffffff;
+}
+
+.nav-brand {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.nav-links a.active {
+  color: var(--amber);
+}
+
+.nav-logout {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav-logout:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+/* Page Containers & Cards */
+.container {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.auth-card {
+  max-width: 420px;
+  margin: 48px auto;
+}
+
+h1,
+h2 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+/* Forms & Buttons */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.field input,
+.field select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--navy);
+  background: #ffffff;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 2px solid var(--amber);
+  border-color: var(--orange);
+}
+
+.btn-primary {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--orange);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #e67c00;
+}
+
+.btn-link {
+  margin-top: 14px;
+  background: none;
+  border: none;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* BookParcelPage Two-Column Layout & Hub Radio Cards */
+.book-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hub-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.hub-card.selected {
+  border-color: var(--orange);
+  background: #fff9f0;
+}
+
+.hub-card.disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.hub-card-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hub-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.badge-down {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #4b5563;
+}
+
+/* Right Dark Navy Estimate Panel */
+.estimate-panel {
+  background-color: var(--navy);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.estimate-label {
+  margin: 0;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.estimate-amount {
+  margin: 6px 0 16px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.formula-list {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 12px;
+  font-size: 13px;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.booking-success-box {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1px solid #86efac;
+  color: #166534;
+}
+
+.tracking-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+/* MyParcelsPage Filter Chips */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.chip.active {
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+/* ParcelCard & 4-Step Tracker */
+.parcel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.parcel-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.parcel-card.is-cancelled {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.parcel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.parcel-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.express-tag {
+  background-color: var(--orange);
+  color: #ffffff;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-pill {
+  color: #ffffff;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.parcel-city {
+  margin: 10px 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.parcel-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.tracker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tracker-step {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  text-transform: capitalize;
+  color: #9ca3af;
+}
+
+.tracker-bar {
+  height: 6px;
+  border-radius: 999px;
+  background-color: #e5e7eb;
+}
+
+.tracker-step.done {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.tracker-step.done .tracker-bar {
+  background-color: var(--navy);
+}
+
+.tracker-step.current {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.tracker-step.current .tracker-bar {
+  background-color: var(--orange);
+}
+
+.tracker-step.greyed {
+  color: #9ca3af;
+}
+
+.tracker-step.greyed .tracker-bar {
+  background-color: #d1d5db;
+}
+
+.btn-cancel {
+  padding: 7px 14px;
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #dc2626;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  background: #fef2f2;
+}
+
+/* Feedback Messages */
+.error-msg {
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.success-msg {
+  color: #15803d;
+  font-weight: 500;
+}
