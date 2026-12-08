@@ -21,6 +21,12 @@ export default function LoginPage() {
     return <Navigate to={role === 'agent' ? '/agent' : '/my-parcels'} replace />;
   }
 
+  const switchMode = (registerMode) => {
+    setIsRegister(registerMode);
+    setError('');
+    setMessage('');
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -44,7 +50,7 @@ export default function LoginPage() {
 
       if (isRegister) {
         setIsRegister(false);
-        setMessage('Registration successful. Please log in.');
+        setMessage('Registration successful. Please sign in.');
         return;
       }
 
@@ -56,59 +62,101 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="container">
-      <div className="card auth-card">
-        <h1>SwiftParcel</h1>
-        <h2>{isRegister ? 'Create Customer Account' : 'Sign In'}</h2>
+    <div className="auth-wrapper">
+      <div className="auth-shell">
+        {/* Left branding panel */}
+        <div className="auth-hero">
+          <span className="auth-pill">Courier Platform</span>
+          <h1>SwiftParcel</h1>
+          <p className="auth-subtitle">
+            Book shipments in seconds and follow every delivery milestone from pickup to doorstep.
+          </p>
+          <ul className="auth-highlights">
+            <li>Live fare preview before booking</li>
+            <li>Real-time operational hub selection</li>
+            <li>4-step parcel progress tracking</li>
+          </ul>
+        </div>
 
-        {error && <p className="error-msg">{error}</p>}
-        {message && <p className="success-msg">{message}</p>}
+        {/* Right login / register card */}
+        <div className="auth-form-panel">
+          <div className="auth-tabs">
+            <button
+              type="button"
+              className={`auth-tab ${!isRegister ? 'active' : ''}`}
+              onClick={() => switchMode(false)}
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              className={`auth-tab ${isRegister ? 'active' : ''}`}
+              onClick={() => switchMode(true)}
+            >
+              Register
+            </button>
+          </div>
 
-        <form onSubmit={handleSubmit} className="form">
-          {isRegister && (
-            <>
-              <label className="field">
-                Name
-                <input value={name} onChange={(e) => setName(e.target.value)} required />
-              </label>
-              <label className="field">
-                Phone
-                <input value={phone} onChange={(e) => setPhone(e.target.value)} />
-              </label>
-            </>
-          )}
+          <h2>{isRegister ? 'Create Customer Account' : 'Welcome Back'}</h2>
+          <p className="auth-hint">
+            {isRegister
+              ? 'Register as a customer to book and track parcels.'
+              : 'Enter your email and password to continue.'}
+          </p>
 
-          <label className="field">
-            Email
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          </label>
+          {error && <div className="alert alert-error">{error}</div>}
+          {message && <div className="alert alert-success">{message}</div>}
 
-          <label className="field">
-            Password
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </label>
+          <form onSubmit={handleSubmit} className="form">
+            {isRegister && (
+              <div className="auth-row">
+                <label className="field">
+                  Full Name
+                  <input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Hetvi Patel"
+                    required
+                  />
+                </label>
+                <label className="field">
+                  Phone
+                  <input
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="9876543210"
+                  />
+                </label>
+              </div>
+            )}
 
-          <button type="submit" className="btn-primary">
-            {isRegister ? 'Register' : 'Login'}
-          </button>
-        </form>
+            <label className="field">
+              Email Address
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                required
+              />
+            </label>
 
-        <button
-          type="button"
-          className="btn-link"
-          onClick={() => {
-            setIsRegister(!isRegister);
-            setError('');
-            setMessage('');
-          }}
-        >
-          {isRegister ? 'Already have an account? Login' : 'New customer? Register'}
-        </button>
+            <label className="field">
+              Password
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                required
+              />
+            </label>
+
+            <button type="submit" className="btn-primary auth-submit">
+              {isRegister ? 'Create Account' : 'Sign In'}
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );

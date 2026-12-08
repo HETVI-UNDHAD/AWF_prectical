@@ -32,7 +32,7 @@ It models domain resources (`/auth`, `/hubs`, `/parcels`) and uses semantic HTTP
 | Build | Main Bundle Size | Lazy Chunk Size |
 | --- | --- | --- |
 | Before (`AgentPanel` normal import) | 173.84 kB (gzip: 56.32 kB) | N/A |
-| After (`React.lazy` + `Suspense`) | 174.82 kB (gzip: 56.82 kB) | 0.27 kB (gzip: 0.21 kB) |
+| After (`React.lazy` + `Suspense`) | 175.81 kB (gzip: 57.13 kB) | 0.27 kB (gzip: 0.21 kB) |
 
 ## Cache Performance (`GET /api/v1/hubs`)
 
